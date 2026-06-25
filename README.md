@@ -1,4 +1,4 @@
-# tome.platform
+# tome-platform
 
 The **root platform** for all TOME static documentation sites.
 
@@ -9,10 +9,10 @@ and tools that every TOME site shares. It contains no real content.
 ## How the family fits together
 
 ```
-tome.platform   <- this repo: the shared platform (root)
+tome-platform   <- this repo: the shared platform (root)
   |  platform changes flow downward via update.sh / update.ps1
-  +-- tome.helpdeskops   (instance: Digital Origin helpdesk operations docs)
-  +-- tome.personal      (instance: personal books)
+  +-- tome-helpdeskoperations   (instance: Digital Origin helpdesk operations docs)
+  +-- tome-personal      (instance: personal books)
   +-- ...any future site
 ```
 
@@ -43,7 +43,7 @@ protected per-instance paths:
 ## Creating a new site
 
 Copy this repo, replace `Books/` and `tome.json` with your own content and
-branding, point `update.sh`/`update.ps1` `REPO` at `super-gill/tome.platform`
+branding, point `update.sh`/`update.ps1` `REPO` at `super-gill/tome-platform`
 (already set), and push it as a new repository.
 
 Current platform version: **v2.10.0**
