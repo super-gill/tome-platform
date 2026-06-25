@@ -1,0 +1,7 @@
+# update backups
+.update-backup/
+# editor / agent worktrees and scratch
+.claude/worktrees/
+node_modules/
+.DS_Store
+Thumbs.db

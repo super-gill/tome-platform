@@ -1,0 +1,18 @@
+{
+  "branding": {
+    "defaultTitle": "TOME",
+    "classification": "",
+    "favicon": "digitalOranges.svg",
+    "splashText": "",
+    "splashTagline": "",
+    "splashLogo": "",
+    "sidebarTitle": "TOME"
+  },
+  "pdf": {
+    "logo": "letterhead_logo.png",
+    "footer": ["", "", ""]
+  },
+  "splash": {
+    "minDurationMs": 2000
+  }
+}
