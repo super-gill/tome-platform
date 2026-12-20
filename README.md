@@ -30,6 +30,7 @@ protected per-instance paths:
 | `index.html`, `index.js`, `styles.css` | `Books/` |
 | `libs/`, `tools/` | `tome.json` |
 | `digitalOranges.svg`, `version.json` | `export-branding/` |
+| `update.sh`, `update.ps1` | `README.md`, `.gitignore` |
 
 ## Making a platform change
 
@@ -39,6 +40,18 @@ protected per-instance paths:
 4. In each instance, run `bash update.sh` (or `update.ps1` on Windows). The
    updater detects the higher version, backs up the old files to
    `.update-backup/`, and pulls the new platform. Content is untouched.
+   Platform files that were removed upstream are removed from the instance
+   too (tracked in `.tome-platform-files`, which the instance should commit).
+   The updater never downgrades unless run with `--force` / `-Force`.
+5. Review with `git status`, then commit and push the instance.
+
+If the platform repo is private, set `TOME_GITHUB_TOKEN` to a token with read
+access before running the updater.
+
+**Upgrading an instance from v2.10.0 or older:** the old updater does not
+protect `README.md` or `.gitignore`. Either download the new `update.sh` /
+`update.ps1` from this repo into the instance first, or after updating run
+`git checkout -- README.md .gitignore` to restore the instance's own copies.
 
 ## Creating a new site
 
@@ -46,4 +59,4 @@ Copy this repo, replace `Books/` and `tome.json` with your own content and
 branding, point `update.sh`/`update.ps1` `REPO` at `super-gill/tome-platform`
 (already set), and push it as a new repository.
 
-Current platform version: **v2.10.0**
+Current platform version: **v2.10.1**
